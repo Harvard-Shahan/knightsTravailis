@@ -1,0 +1,15 @@
+.chessboard{
+    /* border:1px solid black; */
+    display:flex;
+    flex-direction: column;
+}
+.row{
+    display: flex;
+}
+.cell{
+    border:1px solid black;
+    width:100px;
+    height: 100px;
+    text-align: center;
+   align-content: center;
+}

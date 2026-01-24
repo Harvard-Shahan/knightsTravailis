@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Board knight movement</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <label for="startPositionX">Enter the x starting position</label>
+    <input type="number" min="0" max="7" id="startPositionX" required>
+    <label for="startPositionY">Enter the  y starting position</label>
+    <input type="number" min="0" max="7" id="startPositionY" required>
+    <br><br>
+    <label for="endPositionX">Enter the x ending position</label>
+    <input type="number" min="0" max="7" id="endPositionX" required>
+    <label for="endPositionY">Enter the  y ending position</label>
+    <input type="number" min="0" max="7" id="endPositionY" required>
+    <br><br>
+    <button  type="submit" id="runCalc">Click to submit</button>
+    <div id="chess-board" class="chessboard"></div>
+</body>
+<script src="app.js"></script>
+</html>
