@@ -21,7 +21,7 @@ class knightTravailis{
             return;
         if(this.pLength!=-1 && que.length>this.pLength)//made extra moves and still never reached
             return;
-        // console.log("visiting node",[x,y],"with previous visits",que)
+        
         this.board[x][y]=true;
         let paths=this.allPaths(x,y)
         let nextVisit=[]
@@ -46,6 +46,40 @@ class knightTravailis{
             this.findPath([...que,node],node[0],node[1])
         this.board[x][y]=false
     }
+    fastFindPath(x,y){
+        console.log("Entered loop")
+        let que=[]
+        console.log(this.stopPath)
+        this.board[x][y]=true
+        que.push([[x,y],[]])
+        let targetAcquired=false;
+        while(que.length!=0){
+            let [index,traveledPath]=que.shift();
+            let paths=this.allPaths(index[0],index[1])
+            // console.log(paths)
+            for(let path of paths){
+                let x=path[0]
+                let y=path[1]
+            if(   path[0] >= 0 && path[0]<8 
+                && path[1]>=0 && path[1]<8 
+                && !this.board[x][y])//valid path
+
+                {
+                    this.board[path[0]][path[1]]=true
+                    if(path[0]==this.stopPath[0] && path[1]==this.stopPath[1] )
+                    {
+                        // console.log("Target reached" ,[...traveledPath,this.stopPath]);
+                        targetAcquired=true;
+                        this.path=traveledPath
+                    }
+                    else
+                    que.push([path,[...traveledPath,path]])
+                }
+        }
+        if(targetAcquired)
+            break;
+        }
+    }
 }
 
 
@@ -65,9 +99,11 @@ for(let input of inputs)
     }
     let solution=new knightTravailis(parseInt(endPositionX.value),parseInt(endPositionY.value));
     let arr=[]
-    solution.findPath(arr,parseInt(startPositionX.value),parseInt(startPositionY.value))
+    solution.fastFindPath(parseInt(startPositionX.value),parseInt(startPositionY.value))
     obj=solution
     // console.log(obj.path)
+    calcButton.disabled=true
+    calcButton.textContent="Refresh page"
     obj.path=[[parseInt(startPositionX.value),parseInt(startPositionY.value)],...obj.path,[parseInt(endPositionX.value),parseInt(endPositionY.value)]]
     y()
 
@@ -100,8 +136,11 @@ const y=()=>setTimeout(()=>{
     if (obj.path.length ==0)
     console.log("No path")
     else{
-        console.log(obj.path[0])
+        // console.log(obj.path[0])
     chessBoard.childNodes[obj.path[i][0]].childNodes[obj.path[i][1]].textContent="here"
     f()
     }
 },500)
+
+// let sol=new knightTravailis(parseInt(0),parseInt(0));
+// sol.fastFindPath(parseInt(7),parseInt(7));
